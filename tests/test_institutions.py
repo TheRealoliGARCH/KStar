@@ -35,10 +35,13 @@ class InstitutionalArchitectureTests(unittest.TestCase):
             InstitutionalArchitecture(())
         with self.assertRaises(ValueError):
             InstitutionalArchitecture(("Bank", "Bank"))
+        with self.assertRaises(ValueError):
+            InstitutionalArchitecture(("  ", "Mint"))
 
     def test_reject_invalid_attribute_sizes(self):
-        with self.assertRaises(ValueError):
-            cartesian_classification_cardinality((2, 0))
+        for sizes in ((), (2, 0), (2, -1), (2.5,), (True, 2)):
+            with self.subTest(sizes=sizes), self.assertRaises(ValueError):
+                cartesian_classification_cardinality(sizes)
 
 
 if __name__ == "__main__":
