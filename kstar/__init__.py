@@ -1,0 +1,1 @@
+"""KStar research package."""
