@@ -58,10 +58,11 @@ def cartesian_classification_cardinality(attribute_sizes: Sequence[int]) -> int:
     """Return the number of cells in a finite Cartesian classification.
 
     This is a classification count, not an institutional or equilibrium theorem.
+    Boolean values are rejected even though bool is a subclass of int in Python.
     """
     if not attribute_sizes:
         raise ValueError("At least one attribute is required.")
-    if any(not isinstance(size, int) or size < 1 for size in attribute_sizes):
+    if any(type(size) is not int or size < 1 for size in attribute_sizes):
         raise ValueError("Every attribute size must be a positive integer.")
     result = 1
     for size in attribute_sizes:
