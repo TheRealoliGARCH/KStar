@@ -54,6 +54,11 @@ class InstitutionalArchitecture:
         return tuple(permutations(self.institutions, 2))
 
 
+FIVE_INSTITUTION_ARCHITECTURE = InstitutionalArchitecture(
+    ("Mint", "Bank", "Hospital", "Network", "Wonder")
+)
+
+
 def cartesian_classification_cardinality(attribute_sizes: Sequence[int]) -> int:
     """Return the number of cells in a finite Cartesian classification.
 
