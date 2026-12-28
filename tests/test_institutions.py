@@ -1,6 +1,7 @@
 import unittest
 
 from kstar.institutions import (
+    FIVE_INSTITUTION_ARCHITECTURE,
     InstitutionalArchitecture,
     architecture_summary,
     cartesian_classification_cardinality,
@@ -15,6 +16,18 @@ class InstitutionalArchitectureTests(unittest.TestCase):
         self.assertEqual(model.unordered_pairs, 6)
         self.assertEqual(model.matrix_entries, 16)
         self.assertEqual(len(model.directed_edges()), 12)
+
+    def test_five_institution_wonder_architecture(self):
+        model = FIVE_INSTITUTION_ARCHITECTURE
+        self.assertEqual(
+            model.institutions,
+            ("Mint", "Bank", "Hospital", "Network", "Wonder"),
+        )
+        self.assertEqual(model.cardinality, 5)
+        self.assertEqual(model.directed_links, 20)
+        self.assertEqual(model.unordered_pairs, 10)
+        self.assertEqual(model.matrix_entries, 25)
+        self.assertEqual(len(model.directed_edges()), 20)
 
     def test_two_institution_counts(self):
         model = InstitutionalArchitecture(("A", "B"))
