@@ -9,11 +9,16 @@ on:
 jobs:
   unit-tests:
     runs-on: ubuntu-latest
+    # The repository uses SHA-256 Git objects. Configure the local repository
+    # created by actions/checkout to use the same object format.
+    env:
+      GIT_CONFIG_COUNT: "1"
+      GIT_CONFIG_KEY_0: init.defaultObjectFormat
+      GIT_CONFIG_VALUE_0: sha256
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
-          # Fetch the named branch rather than a synthetic event SHA.
           ref: ${{ github.head_ref || github.ref_name }}
       - name: Set up Python
         uses: actions/setup-python@v5
